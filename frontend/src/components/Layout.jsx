@@ -6,6 +6,7 @@ import { useAuth } from '../auth'
 import { useIdle } from '../hooks/useIdle'
 import AccessibilityPanel from './AccessibilityPanel'
 import Icon from './Icon'
+import ErrorBoundary from './ErrorBoundary'
 
 export default function Layout() {
   const { user, logout } = useAuth()
@@ -62,7 +63,8 @@ export default function Layout() {
     { to: '/', label: 'Home', icon: 'home', end: true },
     { to: '/browse', label: 'Browse items', icon: 'search' },
     { to: '/report?type=Lost', label: 'Report lost', icon: 'lost' },
-    { to: '/report?type=Found', label: 'Report found', icon: 'found' }
+    { to: '/report?type=Found', label: 'Report found', icon: 'found' },
+    { to: '/help', label: 'Help & FAQ', icon: 'help' }
   ]
   const accountLinks = user
     ? [
@@ -150,7 +152,9 @@ export default function Layout() {
         </header>
 
         <main id="main" className="content" tabIndex={-1}>
-          <Outlet />
+          <ErrorBoundary resetKey={location.pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </main>
 
         <footer className="footer">
