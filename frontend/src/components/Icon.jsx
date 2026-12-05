@@ -10,6 +10,7 @@ const paths = {
   settings: <><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   chevron: <path d="m15 6-6 6 6 6" />,
+  help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" /></>,
   logout: <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11" />,
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>,
   close: <path d="M6 6l12 12M18 6 6 18" />,
