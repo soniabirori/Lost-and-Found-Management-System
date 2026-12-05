@@ -49,6 +49,9 @@ builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 
+// Health check: is the API running AND can it reach the database?
+builder.Services.AddHealthChecks().AddDbContextCheck<ApiContext>("database");
+
 // ---------- Performance ----------
 builder.Services.AddMemoryCache();
 builder.Services.AddResponseCaching();
@@ -123,6 +126,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHealthChecks("/api/health");
 
 // Unknown /api routes -> 404; everything else -> the React app (single-page app)
 app.MapFallback("/api/{**rest}", () => Results.NotFound());
