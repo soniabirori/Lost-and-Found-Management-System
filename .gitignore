@@ -481,3 +481,13 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 **/wwwroot/uploads/
+
+# ---- Version 2 ----
+# Frontend dependencies and build output (rebuilt by "npm run build" / CI)
+node_modules/
+backend/LostAndFound.Api/wwwroot/assets/
+backend/LostAndFound.Api/wwwroot/index.html
+backend/LostAndFound.Api/wwwroot/favicon.svg
+
+# Team task sheet: shared privately in the group chat
+docs/TEAM-TASKS.md

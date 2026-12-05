@@ -1,0 +1,60 @@
+# Test the API from Visual Studio: click "Send request" above each block.
+@api = https://localhost:7088
+
+### Meta (categories, allowed dates)
+GET {{api}}/api/meta
+
+### Home (stats + recent items in one request)
+GET {{api}}/api/home
+
+### Search items
+GET {{api}}/api/items?search=phone&status=Open&page=1&pageSize=12
+
+### Register (strong password required)
+POST {{api}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "test.user@demo.com",
+  "phone": "0788000000",
+  "password": "Blue-River-47!"
+}
+
+### Weak password (should be rejected with the reasons)
+POST {{api}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Weak User",
+  "email": "weak@demo.com",
+  "password": "password123"
+}
+
+### Login (copy the accessToken from the answer into @token below)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test.user@demo.com",
+  "password": "Blue-River-47!"
+}
+
+###
+@token = paste-access-token-here
+
+### Who am I
+GET {{api}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### My items
+GET {{api}}/api/items/mine
+Authorization: Bearer {{token}}
+
+### Messages
+GET {{api}}/api/messages
+Authorization: Bearer {{token}}
+
+### Hidden area: a normal user gets 404
+GET {{api}}/api/manage/overview
+Authorization: Bearer {{token}}

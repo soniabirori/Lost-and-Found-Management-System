@@ -1,0 +1,55 @@
+# Continuous Integration: every push and pull request is built automatically.
+# If anything fails to compile (or a test fails), GitHub shows a red cross on the commit.
+name: CI
+
+on:
+  push:
+    branches: [ main, v2 ]
+  pull_request:
+    branches: [ main, v2 ]
+
+jobs:
+  backend:
+    name: Backend (ASP.NET Core Web API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore packages
+        run: dotnet restore backend/LostAndFound.Api/LostAndFound.Api.csproj
+
+      - name: Build
+        run: dotnet build backend/LostAndFound.Api/LostAndFound.Api.csproj --configuration Release --no-restore
+
+      - name: Run tests
+        run: |
+          if [ -d backend/LostAndFound.Tests ]; then
+            dotnet test backend/LostAndFound.Tests --configuration Release
+          else
+            echo "No test project yet."
+          fi
+
+  frontend:
+    name: Frontend (React + Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build
+        run: npm run build
