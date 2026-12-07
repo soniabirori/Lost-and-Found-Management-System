@@ -1,4 +1,4 @@
-# 🔎 Lost & Found Management System
+#  Lost & Found Management System
 
 A web application that helps a community reunite people with the things they've lost.
 Users can report lost or found items with a photo, search and filter everything that has been posted,
@@ -8,7 +8,7 @@ Built with **ASP.NET Core Razor Pages**, **ADO.NET** and **SQL Server**.
 
 ---
 
-## ✨ Features
+##  Features
 
 | Requirement | What the app does |
 |---|---|
@@ -21,15 +21,15 @@ Built with **ASP.NET Core Razor Pages**, **ADO.NET** and **SQL Server**.
 | **Update status when returned** | Mark an item as **Returned** (or reopen it) from **My Reports**. Returned items are hidden from the default search and can no longer be messaged about. |
 
 **Extras**
-- ✏️ Edit and 🗑️ delete your own reports. Deleting also removes the photo file and related messages, inside a database transaction.
-- 📊 Home page with **live statistics** (items reunited, open lost and found items, members) and the latest reports.
-- 🎨 Custom design: a "Forest & Sage" theme, responsive on mobile, item cards with hover effects, a FAQ accordion.
-- ✅ Custom confirmation popups instead of the plain browser dialogs.
-- 🔒 Users can only edit, delete or change the status of **their own** items.
+-  Edit and delete your own reports. Deleting also removes the photo file and related messages, inside a database transaction.
+-  Home page with **live statistics** (items reunited, open lost and found items, members) and the latest reports.
+-  Custom design: a "Forest & Sage" theme, responsive on mobile, item cards with hover effects, a FAQ accordion.
+-  Custom confirmation popups instead of the plain browser dialogs.
+-  Users can only edit, delete or change the status of **their own** items.
 
 ---
 
-## 🛠️ Tech stack
+##  Tech stack
 
 - **Framework:** ASP.NET Core Razor Pages (.NET 10)
 - **Language:** C#
@@ -41,7 +41,7 @@ Built with **ASP.NET Core Razor Pages**, **ADO.NET** and **SQL Server**.
 
 ---
 
-## 🗄️ Database design
+##  Database design
 
 Three tables in the `LostAndFoundDB` database:
 
@@ -70,7 +70,7 @@ The full script is in [`LostAndFoundSystem/Database/CreateTables.sql`](LostAndFo
 
 ---
 
-## 🚀 Getting started
+##  Getting started
 
 ### Prerequisites
 - Visual Studio with the **ASP.NET and web development** workload and the **.NET 10 SDK**
@@ -109,7 +109,7 @@ Press **Ctrl + F5** in Visual Studio. If asked to trust the development SSL cert
 
 ---
 
-## 📁 Project structure
+##  Project structure
 
 ```
 LostAndFoundSystem/
