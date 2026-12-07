@@ -13,10 +13,10 @@ namespace LostAndFound.Api.Controllers;
 public class HomeController : ControllerBase
 {
     private readonly ApiContext _db;
-    private readonly IMemoryCache _cache;
+    private readonly AppCache _cache;
     private readonly CacheVersion _version;
 
-    public HomeController(ApiContext db, IMemoryCache cache, CacheVersion version)
+    public HomeController(ApiContext db, AppCache cache, CacheVersion version)
     {
         _db = db;
         _cache = cache;
@@ -27,9 +27,8 @@ public class HomeController : ControllerBase
     [HttpGet("home")]
     public async Task<ActionResult<HomeDto>> Home()
     {
-        var home = await _cache.GetOrCreateAsync($"home:{_version.Items}", async entry =>
+        var home = await _cache.GetOrCreateAsync($"home:{_version.Items}", TimeSpan.FromSeconds(60), async () =>
         {
-            entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(60);
 
             var counts = await _db.Items
                 .GroupBy(i => new { i.Type, i.Status })

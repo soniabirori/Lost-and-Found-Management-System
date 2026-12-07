@@ -1,0 +1,28 @@
+{
+  "label": "optimized",
+  "date": "2026-12-07T13:24:03.010Z",
+  "environment": {
+    "machine": "Intel(R) Core(TM) Ultra 5 125H",
+    "cpus": 18,
+    "node": "v24.21.0",
+    "target": "https://localhost:7088"
+  },
+  "workload": {
+    "users": 20,
+    "seconds": 30,
+    "endpoints": [
+      "/api/home",
+      "/api/items?status=Open&page=1&pageSize=12",
+      "/api/items?search=phone&status=All&page=1&pageSize=12"
+    ]
+  },
+  "requests": 79577,
+  "requestsPerSecond": 2652.5,
+  "errorRatePercent": 0,
+  "latencyMs": {
+    "avg": 7.5,
+    "p50": 6.8,
+    "p95": 12.5,
+    "p99": 14.2
+  }
+}

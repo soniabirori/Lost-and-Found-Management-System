@@ -20,8 +20,18 @@ builder.Services.AddDbContext<ApiContext>(options =>
 // ---------- Authentication: JWT access tokens ----------
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection("Jwt"));
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>() ?? new JwtOptions();
+// The signing key is a SECRET: it is never stored in the repository.
+// Production: set the Jwt__Key environment variable (or user-secrets locally).
+// Development without a key: a random key is generated at startup (sessions reset on restart).
 if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
-    throw new InvalidOperationException("Jwt:Key is missing. Set it in appsettings.Development.json or as the Jwt__Key environment variable.");
+{
+    if (!builder.Environment.IsDevelopment())
+        throw new InvalidOperationException("Jwt:Key is missing. Set the Jwt__Key environment variable.");
+
+    jwt.Key = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(48));
+    builder.Services.PostConfigure<JwtOptions>(o => o.Key = jwt.Key);
+    Console.WriteLine("No Jwt:Key configured: using a temporary development key.");
+}
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -60,6 +70,7 @@ builder.Services.AddResponseCompression(options => options.EnableForHttps = true
 // ---------- Our services ----------
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<CacheVersion>();
+builder.Services.AddSingleton<AppCache>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<SessionService>();
 builder.Services.AddScoped<AuditService>();

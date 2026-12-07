@@ -21,11 +21,11 @@ public class ItemsController : ControllerBase
     private readonly PhotoStorage _photos;
     private readonly AuditService _audit;
     private readonly SessionService _sessions;
-    private readonly IMemoryCache _cache;
+    private readonly AppCache _cache;
     private readonly CacheVersion _version;
 
     public ItemsController(ApiContext db, PhotoStorage photos, AuditService audit,
-        SessionService sessions, IMemoryCache cache, CacheVersion version)
+        SessionService sessions, AppCache cache, CacheVersion version)
     {
         _db = db;
         _photos = photos;
@@ -46,9 +46,8 @@ public class ItemsController : ControllerBase
 
         string key = $"items:{_version.Items}:{search.ToLowerInvariant()}:{q.Type}:{q.Category}:{status}:{q.Page}:{q.PageSize}";
 
-        var result = await _cache.GetOrCreateAsync(key, async entry =>
+        var result = await _cache.GetOrCreateAsync(key, TimeSpan.FromSeconds(30), async () =>
         {
-            entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30);
 
             var query = _db.Items.AsNoTracking();
 
