@@ -76,6 +76,7 @@ export default function Browse() {
         {data ? `${data.total} item${data.total === 1 ? '' : 's'}` : 'Loading…'}{isFetching && data ? ' · updating…' : ''}
       </p>
 
+      <h2 className="sr-only">Results</h2>
       {isLoading ? <div className="skeleton-grid" /> : data?.items.length ? (
         <div className="card-grid">{data.items.map((item) => <ItemCard key={item.id} item={item} />)}</div>
       ) : (

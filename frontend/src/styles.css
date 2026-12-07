@@ -8,7 +8,7 @@
   --brand: #1f3d2f;
   --brand-strong: #152b21;
   --brand-soft: #e3ece4;
-  --accent: #3e8a5e;
+  --accent: #2f6e4b; /* darker green: passes WCAG AA contrast (5.4:1) */
   --lost: #b9533a;
   --found: #33784f;
   --gold: #8a6512;
