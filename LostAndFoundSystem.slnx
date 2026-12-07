@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/LostAndFound.Tests/LostAndFound.Tests.csproj" />
+  </Folder>
   <Project Path="backend/LostAndFound.Api/LostAndFound.Api.csproj" Id="b7972444-7ec9-4961-8623-19cd649177a3" />
   <Project Path="LostAndFoundSystem/LostAndFoundSystem.csproj" />
 </Solution>
