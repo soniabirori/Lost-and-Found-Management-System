@@ -13,6 +13,7 @@ import Register from './pages/Register'
 import Settings from './pages/Settings'
 import Manage from './pages/Manage'
 import NotFound from './pages/NotFound'
+import Help from './pages/Help'
 
 // Pages that need an account send visitors to sign in, then bring them back.
 function RequireAuth({ children }) {
@@ -29,6 +30,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="browse" element={<Browse />} />
+        <Route path="help" element={<Help />} />
         <Route path="items/:id" element={<ItemDetails />} />
         <Route path="report" element={<Report />} />
         <Route path="items/:id/edit" element={<RequireAuth><EditItem /></RequireAuth>} />
